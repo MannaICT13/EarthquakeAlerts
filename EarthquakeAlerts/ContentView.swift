@@ -2,23 +2,32 @@
 //  ContentView.swift
 //  EarthquakeAlerts
 //
-//  Created by Md Khaled Hasan on 29/6/26.
+//  Root tab navigation (see docs/BRD.md §9).
 //
 
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            FeedView()
+                .tabItem { Label("Feed", systemImage: "list.bullet.rectangle") }
+            QuakeMapView()
+                .tabItem { Label("Map", systemImage: "map") }
+            AlertsView()
+                .tabItem { Label("Alerts", systemImage: "bell") }
+            SavedView()
+                .tabItem { Label("Saved", systemImage: "bookmark") }
+            SettingsView()
+                .tabItem { Label("Settings", systemImage: "gearshape") }
         }
-        .padding()
     }
 }
 
 #Preview {
     ContentView()
+        .environment(LocationManager())
+        .environment(NotificationManager())
+        .environment(AlertStore())
+        .environment(FavoritesStore())
 }
