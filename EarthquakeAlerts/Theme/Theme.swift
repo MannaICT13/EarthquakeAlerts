@@ -45,6 +45,18 @@ enum MagnitudeCategory: String {
     var tint: Color { color.opacity(0.16) }
 }
 
+// MARK: - Brand colors
+
+extension Color {
+    /// Adaptive brand red (from the app icon). Deeper in light mode for contrast,
+    /// brighter in dark mode so it pops on dark backgrounds.
+    static let brandRed = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 1.00, green: 0.36, blue: 0.30, alpha: 1) // #FF5B4D
+            : UIColor(red: 0.78, green: 0.16, blue: 0.16, alpha: 1) // #C62828
+    })
+}
+
 // MARK: - Design tokens
 
 enum DS {
